@@ -17,8 +17,11 @@ Here are the main objectives we have in Citrus 3.0
 
 The `citrus-core` module is the heart of the framework and contains all capabilities that Citrus has to offer. So if you include `citrus-core` as a dependency in your project you will load a lot of artifacts as transitive dependencies (e.g. from Maven central). Loading that huge amount of libraries is not a good thing especially when you do not need all features provided by Citrus (e.g. Groovy script support, Xhtml, XML validation and so on).
 
-With `citrus-core` it is all or nothing. So we want to modularize the core module into several smaller pieces. The user can then choose the Citrus modules to include into the project or even overwrite or substitute pieces as one likes.
+With `citrus-core` it is all or nothing. So we want to modularize the core module into several smaller pieces. The user can then choose which of the Citrus modules to include into the project or even overwrite or substitute pieces with own implementations as one likes.
 
+### What happened to citrus-*-model modules?
+
+Each module in former Citrus versions has had a little brother that generated model classes from XSD schema files. The XSD schemas are used for custom Spring bean definition parsing and were located in the `citrus-*-model` modules (e.g. citrus-config.xsd). The initial idea behind that separate model module was to separate model classes from implementations in order to use that model in a user interface called `citrus-admin`. With Citrus 3.x we included the XSD schemas into the implementation modules so we do not have to maintain all the `citrus-*-model` modules.
 
 ### Module categories and structure 
 
