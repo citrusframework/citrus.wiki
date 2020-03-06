@@ -129,9 +129,9 @@ citrus-endpoint-catalog | Combine all endpoints to a single source for endpoint 
 #### Vintage modules
 Module | Description
 --- | ---
-- citrus-java-dsl | Old Java DSL implementation (designer vs. runner) to be used for 2.x Java tests
+citrus-java-dsl | Old Java DSL implementation (designer vs. runner) to be used for 2.x Java tests
 
 #### Utility modules
 Module | Description
 --- | ---
-- citrus-test-support | Internal helper library added as test scoped dependency for unit testing in other modules. Holds shared unit testing helpers.
+citrus-test-support | Internal helper library added as test scoped dependency for unit testing in other modules. Holds shared unit testing helpers.
