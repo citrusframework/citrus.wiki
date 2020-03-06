@@ -9,8 +9,9 @@ Citrus 3.0 is a major release and we want to take that as an opportunity to foll
 Here are the main objectives we have in Citrus 3.0
 
 - [Modularize Citrus](#modularize-citrus)
-- [Refactor Java DSL](#refactor-java-dsl) (Designer vs. Runner)
-- [Decouple from Spring](#decouple-from-spring)
+- [Java DSL refactoring](#java-dsl-refactoring) (Designer vs. Runner)
+- [Make Spring optional](#make-spring-optional)
+- [Refactor internal integration tests](#refactor-internal-integration-tests)
 - [Update dependencies](#update-dependencies) to new major versions (Cucumber, Apache Camel, Spring Framework, ...)
 
 ## Modularize Citrus
@@ -207,3 +208,77 @@ With that error given you need to add the Hamcrest validation matcher feature to
 ```
 
 Cool thing about it is that in case you prefer to use AssertJ matcher implementation instead you can add this dependency (we still need to add AssertJ support in Citrus so we would love a contribution doing that!).
+
+## Java DSL refactoring
+
+Citrus provides a Java DSL to write integration tests with a fluent API. The API makes use of fluent builder pattern to specify test actions. All test action builder were combined in a single `citrus-java-dsl` module. For better maintainability the test action builders have been moved into the individual modules where the test action implementation is located. In fact the builder are not inner classes of the respective test action.
+
+In former releases users had to choose from two different approaches to write tests with this fluent API: Test Designer and Test Runner. We have a separate chapters in user guide describing the two different approaches for [designer](https://citrusframework.org/citrus/reference/2.8.0/html/index.html#java-dsl-test-designer) and [runner](https://citrusframework.org/citrus/reference/2.8.0/html/index.html#java-dsl-test-runner).
+
+As many things in life both approaches have some advantages and of course downsides to offer. Citrus 3.x will only have one way to write Java test cases using one single fluent API. We try to combine both approaches designer and runner into a single approach that hopefully combines only the advantages and minimizes downsides.
+
+### Test Designer approach
+
+The _"old"_ designer approach has a nice fluent API that people tend to understand intuitively. Yet the designer separates test design time and runtime which leads to unexpected behavior when someone needs to mix custom code with Java DSL execution. Also debugging is not really an option as the whole test gets built first and then executed at the very end. Setting a break point at design time of the test does not really help.
+
+### Test Runner approach
+
+The _"old"_ test runner avoids the separation of design time and runtime and executes each test action immediately. This enables better debugging options and behaves like you would expect when writing custom Java code in your test. On the downside the test runner fluent API makes use of lots of lambda expressions which is not a problem in general but still many people struggle to understand the concept and the boundaries of lambdas in Java.
+
+### The solution approach
+
+In Citrus 3.x we end put in a simplified Java DSL that uses the look and feel of the former designer API but executes each step immediately to keep debugging options and the capability to add custom code between steps.
+
+This he separation between designer and runner has been removed completely in Citrus. So there is only one single source of truth. This simplifies the implementation in other modules (Cucumber, TestNG, JUnit) a lot.
+
+This is how a new Java DSL test looks like:
+
+```java
+public class HelloServiceIT extends TestNGCitrusSupport {
+
+    @Autowired
+    private HttpClient httpClient;
+
+    @Autowired
+    private HttpServer httpServer;
+
+    @Test
+    @CitrusTest
+    public void test() {
+        given(http().client(httpClient)
+                .send()
+                .get("/hello")
+                .fork(true));
+
+        when(http().server(httpServer)
+                .receive()
+                .get("/hello"));
+
+        then(http().server(httpServer)
+                .send()
+                .response(HttpStatus.OK)
+                .payload("Hello from Citrus!));
+
+        then(http().client(httpClient)
+                .receive()
+                .response(HttpStatus.OK)
+                .payload("Hello from Citrus!));
+
+        then(doFinally().actions(
+                stop(httpServer)
+        ));
+    }
+}
+```
+
+The test extends `TestNGCitrusSupport`. This gives you the annotation support for `@CitrusTest` so the test is added to the Citrus test reporting. The base class also gives you the test action execution methods `given()`, `when()`, `then()` and `and()`. This relates to the BDD Gherkin language and is widely known to a lot of people out there. If you do not want to use this BDD approach in your test you can also use the basic `run()` method instead.
+
+`TestNGCitrusSupport` now is the single base class for all tests that use TestNG as base framework to run tests. This includes XML and Java DSL tests. Former Citrus versions used several different base classes that confused users.
+
+Same approach applies to `JUnit4CitrusSupport` for using JUnit 4. The JUnit 5 support provides a `CitrusSupport` extension.
+
+## Make Spring optional
+
+## Refactor internal integration tests
+
+## Update dependencies
