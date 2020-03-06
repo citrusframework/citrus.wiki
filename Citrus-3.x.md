@@ -19,119 +19,188 @@ The `citrus-core` module is the heart of the framework and contains all capabili
 
 With `citrus-core` it is all or nothing. So we want to modularize the core module into several smaller pieces. The user can then choose the Citrus modules to include into the project or even overwrite or substitute pieces as one likes.
 
+
+### Module categories and structure 
+
 In Citrus 3.0 we end up with following module categories:
 
-- [Core modules](#core-modules)
+- [Core modules](https://github.com/citrusframework/citrus/tree/3.x/core)
   
   API and base implementations of core Citrus features. There will be a separate `citrus-base` and `citrus-core-spring` module where latter encapsulates the Spring Framework support in Citrus.
+
+  Module | Description
+  --- | ---
+  citrus-api         | Interfaces, enums, constants
+  citrus-base        | Default implementation of `citrus-api`
+  citrus-core-spring | Adds Spring Framework support to `citrus-base` (Bean definition parsers, Application 
+  context configuration, Autowiring in factory beans
  
-- [Runtime modules](#runtime-modules)
+- [Runtime modules](https://github.com/citrusframework/citrus/tree/3.x/runtime)
   
   Test execution modules such as JUnit, TestNG and Cucumber representing different ways to run Citrus tests.
 
-- [Endpoint modules](#endpoint-modules)
+  Module | Description
+  --- | ---
+  citrus-cucumber   | Run Citrus tests as Cucumber BDD feature files
+  citrus-testng     | Run tests via TestNG unit test framework
+  citrus-junit      | Run tests via JUnit4 unit test framework
+  citrus-junit5     | Run tests via JUnit5 unit test framework
+  citrus-main       | Run tests via Java main CLI
+  citrus-arquillian | Run Citrus tests with Arquillian framework
 
-  Endpoints connect Citrus to a message transport like JMS, Http REST, FTP, Mail and many more. Each endpoint may provide client and/or server side implementation to exchange messages via a messaging transport. 
+- [Endpoint modules](https://github.com/citrusframework/citrus/tree/3.x/endpoints)
 
-- [Validation modules](#validation-modules)
+  Endpoints connect Citrus to a message transport like JMS, Http REST, FTP, Mail and many more. Each endpoint may provide client and/or server side implementation to exchange messages via a messaging transport.
+
+  Module | Description
+  --- | ---
+  citrus-camel              | Interact with Apache Camel context, routes and control bus
+  citrus-ftp                | Connect to and simulate FTP/SFTP servers
+  citrus-http               | Http REST support
+  citrus-jdbc               | Simulate JDBC drivers, connections and transactions
+  citrus-jms                | Publish/consume messages on a JMS message broker
+  citrus-kafka              | Exchange data via Kafka messaging
+  citrus-jmx                | Call MBean operations and simulate MBeans
+  citrus-mail               | Client and server side SMTP mail support
+  citrus-rmi                | Call RMI via JNDI registry lookup and simulate RMI services
+  citrus-ssh                | Connect to servers via SSH and simulate SSH servers
+  citrus-vertx              | Exchange messages on the Vert.x event bus 
+  citrus-websocket          | Websocket support
+  citrus-ws                 | SOAP WebServices support including SOAP envelope handling, WSDL, WS-Security, ...
+  citrus-zookeeper          | Connect with Zookeeper servers
+  citrus-spring-integration | Exchange messages on Spring Integration message channels 
+
+- [Validation modules](https://github.com/citrusframework/citrus/tree/3.x/validation)
 
   When Citrus receives message content the test case is eager to verify the message content. Validation modules implement message validators and mechanisms to validate different data formats such as Json, XML, Plaintext, Binary and so on. Some validation modules also add support for verification tools such as Groovy script validation, Hamcrest and AssertJ.
 
-- [Connector modules](#connector-modules)
+  Module | Description
+  --- | ---
+  citrus-validation-xml      | XML, Xpath and Xhtml message validation
+  citrus-validation-json     | Json and JsonPath message validation
+  citrus-validation-text     | Plain text message validation
+  citrus-validation-binary   | Validate binary message content using input streams or `base64` encoding
+  citrus-validation-groovy   | Adds Groovy script validation for XML, Json, SQL result set   
+  citrus-validation-hamcrest | Hamcrest matcher support like `assertThat(oneOf(is(foo), is(foobar)))`
+
+- [Connector modules](https://github.com/citrusframework/citrus/tree/3.x/connectors)
 
   Connectors are similar to endpoints connecting Citrus to a foreign technology or framework though rather than implementing a message transport like endpoint usually do. Connectors typically provide a client side only implementation that enable Citrus to interact with a service or framework (e.g. Docker deamon, Selenium web driver).
 
-- [Tools](#tools)
+  Module | Description
+  --- | ---
+  citrus-docker     | Connect with Docker deamon to manage images and containers
+  citrus-selenium   | Connect with web driver to run web-based UI tests
+  citrus-kubernetes | Connect to Kubernetes cluster managing PODs services and other resources
+
+- [Tools](https://github.com/citrusframework/citrus/tree/3.x/tools)
 
   Tooling is important and the modules in this category provide little helpers and plugins for different use cases where the usage of Citrus needs to be simplified (e.g. Maven plugins, test generators, etc.)
+
+  Module | Description
+  --- | ---
+  citrus-restdocs       | Auto generate request/response documentation for Http REST and SOAP communication 
+  citrus-maven-plugin   | Maven plugins to create tests
+  citrus-test-generator | Create and auto generate test cases (e.g. from Swagger OpenAPI specifications)
   
-- [Catalog modules](#catalog-modules)
+- [Catalog modules](https://github.com/citrusframework/citrus/tree/3.x/catalog)
 
   A catalog in Citrus combines several other modules into a set of modules that usually get used together. The `citrus-core` module for instance combines all available validation modules, runtimes and the Citrus Spring support into a single artifact. So the user just needs to add `citrus-core` to the project and can use everything Citrus has to offer.
+
+  Module | Description
+  --- | ---
+  citrus-bom              | Bill of material holding all modules for imports
+  citrus-core             | Default Citrus capabilities (validation, runtime, Spring support) combined into one 
+  single module (exactly the same what you have had with previous versions)
+  citrus-endpoint-catalog | Combine all endpoints to a single source for endpoint builders
  
-- [Vintage modules](#vintage-modules)
+- [Vintage modules](https://github.com/citrusframework/citrus/tree/3.x/vintage)
 
   We are about to take a major step in Citrus and this implies some backward incompatibilities that _"vintage"_ modules try to solve for users that still need to stick with an older version of Citrus for some reason. With these _"vintage"_ modules you can still run older test cases prior to 3.x with the new 3.x code base.
 
-- [Utility modules](#utility-modules)
+  Module | Description
+  --- | ---
+  citrus-java-dsl | Old Java DSL implementation (designer vs. runner) to be used for 2.x Java tests
 
-  Module in the utility category provide tooling for internal usage only. For instance this is a shared test library that is used in unit testing by several other modules. The modules are only used when building the Citrus modules. Utility modules usually are not included in a release so they won't be pushed to Maven central. 
- 
-The different categories in Citrus 3.x contain these modules:
+- [Utility modules](https://github.com/citrusframework/citrus/tree/3.x/utils)
 
-#### Core modules
-Module | Description
---- | ---
-citrus-api         | Interfaces, enums, constants
-citrus-base        | Default implementation of `citrus-api`
-citrus-core-spring | Adds Spring Framework support to `citrus-base` (Bean definition parsers, Application context configuration, Autowiring in factory beans
+  Module in the utility category provide tooling for internal usage only. For instance this is a shared test library that is used in unit testing by several other modules. The modules are only used when building the Citrus modules. Utility modules usually are not included in a release so they won't be pushed to Maven central.  
 
-#### Runtime modules
-Module | Description
---- | ---
-citrus-cucumber   | Run Citrus tests as Cucumber BDD feature files
-citrus-testng     | Run tests via TestNG unit test framework
-citrus-junit      | Run tests via JUnit4 unit test framework
-citrus-junit5     | Run tests via JUnit5 unit test framework
-citrus-main       | Run tests via Java main CLI
-citrus-arquillian | Run Citrus tests with Arquillian framework
+  Module | Description
+  --- | ---
+  citrus-test-support | Internal helper library added as test scoped dependency for unit testing in other modules. Holds shared unit testing helpers.
 
-#### Endpoint modules
-Module | Description
---- | ---
-citrus-camel              | Interact with Apache Camel context, routes and control bus
-citrus-ftp                | Connect to and simulate FTP/SFTP servers
-citrus-http               | Http REST support
-citrus-jdbc               | Simulate JDBC drivers, connections and transactions
-citrus-jms                | Publish/consume messages on a JMS message broker
-citrus-kafka              | Exchange data via Kafka messaging
-citrus-jmx                | Call MBean operations and simulate MBeans
-citrus-mail               | Client and server side SMTP mail support
-citrus-rmi                | Call RMI via JNDI registry lookup and simulate RMI services
-citrus-ssh                | Connect to servers via SSH and simulate SSH servers
-citrus-vertx              | Exchange messages on the Vert.x event bus 
-citrus-websocket          | Websocket support
-citrus-ws                 | SOAP WebServices support including SOAP envelope handling, WSDL, WS-Security, ...
-citrus-zookeeper          | Connect with Zookeeper servers
-citrus-spring-integration | Exchange messages on Spring Integration message channels
+### How to use the new module structure
 
-#### Validation modules
-Module | Description
---- | ---
-citrus-validation-xml      | XML, Xpath and Xhtml message validation
-citrus-validation-json     | Json and JsonPath message validation
-citrus-validation-text     | Plain text message validation
-citrus-validation-binary   | Validate binary message content using input streams or `base64` encoding
-citrus-validation-groovy   | Adds Groovy script validation for XML, Json, SQL result set   
-citrus-validation-hamcrest | Hamcrest matcher support like `assertThat(oneOf(is(foo), is(foobar)))`
+Users that do not want to change much in their project regarding the dependency setup just continue to add `citrus-core` dependency. 
 
-#### Connector modules
-Module | Description
---- | ---
-citrus-docker     | Connect with Docker deamon to manage images and containers
-citrus-selenium   | Connect with web driver to run web-based UI tests
-citrus-kubernetes | Connect to Kubernetes cluster managing PODs services and other resources
+```xml
+<dependency>
+  <groupId>com.consol.citrus</groupId>
+  <artifactId>citrus-core</artifactId>
+  <version>${project.version}</version>
+</dependency>
+```
 
-#### Tools
-Module | Description
---- | ---
-citrus-restdocs       | Auto generate request/response documentation for Http REST and SOAP communication 
-citrus-maven-plugin   | Maven plugins to create tests
-citrus-test-generator | Create and auto generate test cases (e.g. from Swagger OpenAPI specifications)
+This will get you the same capabilities as in 2.x with all validation modules, runtime and Spring support enabled. The `citrus-core` is a catalog module combining several other modules that get automatically added to your project.
 
-#### Catalog modules
-Module | Description
---- | ---
-citrus-bom              | Bill of material holding all modules for imports
-citrus-core             | Default Citrus capabilities (validation, runtime, Spring support) combined into one single module (exactly the same what you have had with previous versions)
-citrus-endpoint-catalog | Combine all endpoints to a single source for endpoint builders  
+The downside of this approach is that you get a lot of features and transitive dependencies that you might not need in your project. Fortunately you can exclude some features from `citrus-core` with the new module structure in 3.x.
 
-#### Vintage modules
-Module | Description
---- | ---
-citrus-java-dsl | Old Java DSL implementation (designer vs. runner) to be used for 2.x Java tests
+```xml
+<dependency>
+  <groupId>com.consol.citrus</groupId>
+  <artifactId>citrus-core</artifactId>
+  <version>${project.version}</version>
+  <exclusions>
+    <exclusion>
+      <groupId>com.consol.citrus</groupId>
+      <artifactId>citrus-validation-groovy</artifactId>
+    </exclusion>
+    <exclusion>
+      <groupId>com.consol.citrus</groupId>
+      <artifactId>citrus-testng</artifactId>
+    </exclusion>
+  </exclusions>
+</dependency>
+```
 
-#### Utility modules
-Module | Description
---- | ---
-citrus-test-support | Internal helper library added as test scoped dependency for unit testing in other modules. Holds shared unit testing helpers.
+The example above excludes the Groovy validation capabilities and the TestNG runtime from the project. The features will not be added to your project and less artifacts get downloaded.
+
+Of course there is a lot more to exclude and you might end up having a more complicated configuration for all those exclusions. For people trying to operate with just what they need in their project the pull approach might be the way to go. Here you add just `citrus-base` as dependency.
+
+```xml
+<dependency>
+  <groupId>com.consol.citrus</groupId>
+  <artifactId>citrus-base</artifactId>
+  <version>${project.version}</version>
+</dependency>
+```
+
+If you want to use Spring Framework support you may also add:
+
+```xml
+<dependency>
+  <groupId>com.consol.citrus</groupId>
+  <artifactId>citrus-core-spring</artifactId>
+  <version>${project.version}</version>
+</dependency>
+```
+
+As you write and execute tests in your project you might then run into errors because you are using a Citrus feature that has not yet been added to your project. Something like:
+
+```
+FAILURE: Caused by: NoSuchValidationMatcherException: Can not find validation matcher "assertThat" in library citrusValidationMatcherLibrary ()
+	at com/consol/citrus/jms/integration/JmsTopicDurableSubscriberIT(iterate:26-48)
+```
+
+With that error given you need to add the Hamcrest validation matcher feature to the project:
+
+```xml
+<dependency>
+  <groupId>com.consol.citrus</groupId>
+  <artifactId>citrus-validation-hamcrest</artifactId>
+  <version>${project.version}</version>
+</dependency>
+```
+
+Cool thing about it is that in case you prefer to use AssertJ matcher implementation instead you can add this dependency (we still need to add AssertJ support in Citrus so we would love a contribution doing that!).
