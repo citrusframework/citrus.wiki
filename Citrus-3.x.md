@@ -279,15 +279,33 @@ Same approach applies to `JUnit4CitrusSupport` for using JUnit 4. The JUnit 5 su
 
 ## Make Spring optional
 
-The Spring framework provides an awesome set of projects, libraries and tools and is a wide spread and well appreciated framework for Java. The dependency injection and IoC concepts introduced with Spring is still a wonderful thing to work with.
+The Spring framework provides an awesome set of projects, libraries and tools and is a wide spread and well appreciated framework for Java. The dependency injection and IoC concepts introduced with Spring are still awesome.
 
-Some people prefer to choose other approaches to work with dependency injection and IoC though. Others do struggle with mastering Citrus and Spring as new frameworks at the same time. Both frameworks Spring and Citrus are very powerful and newbies sometimes feel overwhelmed with having to deal with so many new stuff at a time. 
+Some people prefer to choose other approaches though to work with dependency injection. Others do struggle with mastering Citrus and Spring as new frameworks at the same time. Both frameworks Spring and Citrus are very powerful and newbies sometimes feel overwhelmed with having to deal with so many new stuff at a time. 
 
 In former releases Citrus has been very tied to Spring and in some cases this has been a show stopper to work with Citrus for mentioned reasons. 
 
-In Citrus 3.x we make Spring optional in `core` modules. So people can choose to work with or without Spring. In particular this affects the way Citrus components are started and linked to each other. 
+In Citrus 3.x we make Spring optional in `core` modules so people can choose how to work with the framework. In particular this affects the way Citrus components are started and linked to each other. 
+ 
+### Citrus with Spring
 
-When Spring is enabled Citrus loads all components in a Spring application context. Autowiring and bean definition parsing is enabled. In case you exclude the Spring core modules in Citrus you will load the same components and features yet without Spring.
+When Spring is enabled for Citrus all components are loaded with a Spring application context. This enables autowiring and bean definition parsing. Latter bean definition parsing for custom components is mandatory when using XML based configuration and XML test cases in Citrus. 
+
+Users enable the Spring support in Citrus by adding:
+
+```xml
+<dependency>
+  <groupId>com.consol.citrus</groupId>
+  <artifactId>citrus-core-spring</artifactId>
+  <version>${project.version}</version>
+</dependency>
+```
+
+When using `citrus-core` dependency this Spring support is enabled by default in order to adjust with what has been configured in previous Citrus versions.
+
+### Citrus standalone
+
+In case you exclude the Spring core modules for Citrus you will load the same components and features except the XML based configuration and XML test cases. These continue to require Spring.
 
 People will configure and add components directly in a Citrus context then. Also Citrus uses a resource path lookup mechanism to identify common components to load automatically.
 
