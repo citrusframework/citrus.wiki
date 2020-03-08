@@ -305,9 +305,13 @@ When using `citrus-core` dependency this Spring support is enabled by default in
 
 ### Citrus standalone
 
-In case you exclude the Spring core modules for Citrus you will load the same components and features except the XML based configuration and XML test cases. These continue to require Spring.
+In case you exclude the `citrus-core-spring` module for Citrus you will load the same components and features but only without Spring framework support. Keep in mind only the XML based configuration and XML test cases continue to require Spring.
 
-People will configure and add components directly in a Citrus context then. Also Citrus uses a resource path lookup mechanism to identify common components to load automatically.
+In non-Spring mode custom components can be directly configured in the Citrus context then. Also Citrus uses a resource common path lookup mechanism to identify common components that get loaded automatically.
+
+#### Resource path lookup
+
+The resource path lookup is a mechanism to identify components in Citrus that should be loaded automatically when the Citrus application is started. You only need to add those components to the classpath (e.g. by adding a Maven dependency) and the resource gets loaded.
 
 ## Refactor internal integration tests
 
