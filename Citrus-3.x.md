@@ -349,8 +349,8 @@ The module `citrus-integration` combined hundreds of internal integration tests 
 
 We have updated the Citrus dependencies to latest versions:
 
-- Spring framework
-- Apache Camel
+- Spring framework 5.2
+- Apache Camel 3.1
 - TestNG
 - JUnit 4 & 5
 - Jetty
@@ -359,3 +359,5 @@ We have updated the Citrus dependencies to latest versions:
 - Kafka
 - Selenium
 - Ssh/Ftp
+- Log4J2
+- Cucumber 5.4
