@@ -311,10 +311,43 @@ In non-Spring mode custom components can be directly configured in the Citrus co
 
 #### Resource path lookup
 
-The resource path lookup is a mechanism to identify components in Citrus that should be loaded automatically when the Citrus application is started. You only need to add those components to the classpath (e.g. by adding a Maven dependency) and the resource gets loaded.
+The resource path lookup is a mechanism to identify components in Citrus that should be loaded automatically when the Citrus application is started. You only need to add components to the classpath (e.g. by adding a Maven dependency) and the resource gets loaded automatically. This mechanism is used to decouple modules and to provide a non-Spring mode for Citrus.
+
+The resource path lookup is enabled for these component types:
+
+Type | Resource Path
+---- | ----
+_**com.consol.citrus.validation.HeaderValidator**_ | `META-INF/citrus/header/validator`
+_**com.consol.citrus.validation.MessageValidator**_ | `META-INF/citrus/message/validator`
+_**com.consol.citrus.validation.ValueMatcher**_ | `META-INF/citrus/value/matcher`
+_**com.consol.citrus.validation.matcher.ValidationMatcher**_ | `META-INF/citrus/validation/matcher`
+_**com.consol.citrus.validation.script.sql.SqlResultSetScriptValidator**_ | `META-INF/citrus/sql/result-set/validator`
+_**com.consol.citrus.validation.matcher.hamcrest.HamcrestMatcherProvider**_ | `META-INF/citrus/hamcrest/matcher/provider`
+
+Also following _org.springframework.beans.factory.xml.BeanDefinitionParser_ add additional parsers via resource path lookup:
+
+Parser | Resource Path
+------ | ------
+_**com.consol.citrus.config.TestActionRegistry**_ | `META-INF/citrus/action/parser`
+_**com.consol.citrus.config.handler.CitrusConfigNamespaceHandler**_ | `META-INF/citrus/config/parser/core`
+_**com.consol.citrus.config.xml.SchemaParser**_ | `META-INF/citrus/schema/parser`
+_**com.consol.citrus.config.xml.SchemaRepositoryParser**_ | `META-INF/citrus/schema-repository/parser`
 
 ## Refactor internal integration tests
 
 The module `citrus-integration` combined hundreds of internal integration tests that verified the Citrus features. The tests have been moved to its individual implementation modules. For instance XML validation related integration tests are now located in `citrus-validation-xml` module.
 
 ## Update dependencies
+
+We have updated the Citrus dependencies to latest versions:
+
+- Spring framework
+- Apache Camel
+- TestNG
+- JUnit 4 & 5
+- Jetty
+- Arquillian
+- Zookeeper
+- Kafka
+- Selenium
+- Ssh/Ftp
