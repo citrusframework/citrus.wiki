@@ -286,6 +286,14 @@ Some people prefer to choose other approaches though to work with dependency inj
 In former releases Citrus has been very tied to Spring and in some cases this has been a show stopper to work with Citrus for mentioned reasons. 
 
 In Citrus 3.x we make Spring optional in `core` modules so people can choose how to work with the framework. In particular this affects the way Citrus components are started and linked to each other. 
+
+### Direct endpoint
+
+By default Citrus server endpoints (e.g. Http server, Mail server, ...) are using some in memory message channel for incoming requests. This internal message channel used Spring integration as implementation. In Citrus 3.x we changed this to a custom in memory message queue implementation called DirectEndpoint. This was done to decouple Citrus core from the Spring integration library.
+
+The DirectEndpoint lives in the `citrus-base` module and replaces the Spring integration message channel implementation as a default for all server endpoints. 
+
+The Spring integration message channel endpoint is not lost though. Users can still use this implementation as the endpoint was extracted from `citrus-core` to a separate endpoint module named `citrus-spring-integration`.
  
 ### Citrus with Spring
 
