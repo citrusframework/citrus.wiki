@@ -116,3 +116,9 @@ In former Citrus versions the reporter had to also implement `TestListener`, `Te
 We have refactored this so the reporter is provided with the test results when generating the report. The test results are now collected in a single central place.
 
 In case you have a custom test reporter you may need to adjust to this new API.
+
+## Moved classes
+
+Class | Description | From | To
+---|---|---|---
+Functions | Citrus functions catalog class combining all available default functions to be called in Java DSL | com.consol.citrus.dsl.functions | com.consol.citrus.functions
