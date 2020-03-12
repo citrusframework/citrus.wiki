@@ -225,11 +225,11 @@ The _"old"_ designer approach has a nice fluent API that people tend to understa
 
 The _"old"_ test runner avoids the separation of design time and runtime and executes each test action immediately. This enables better debugging options and behaves like you would expect when writing custom Java code in your test. On the downside the test runner fluent API makes use of lots of lambda expressions which is not a problem in general but still many people struggle to understand the concept and the boundaries of lambdas in Java.
 
-### The solution approach
+### The TestCaseRunner/TestActionRunner solution
 
 In Citrus 3.x we end put in a simplified Java DSL that uses the look and feel of the former designer API but executes each step immediately to keep debugging options and the capability to add custom code between steps.
 
-This he separation between designer and runner has been removed completely in Citrus. So there is only one single source of truth. This simplifies the implementation in other modules (Cucumber, TestNG, JUnit) a lot.
+The separation between designer and runner has been removed completely. So there is only one single source of truth the `TestCaseRunner` which also implements `TestActionRunner`. This simplifies the implementation in other modules (Cucumber, TestNG, JUnit) a lot.
 
 This is how a new Java DSL test looks like:
 
@@ -273,9 +273,148 @@ public class HelloServiceIT extends TestNGCitrusSupport {
 
 The test extends `TestNGCitrusSupport`. This gives you the annotation support for `@CitrusTest` so the test is added to the Citrus test reporting. The base class also gives you the test action execution methods `given()`, `when()`, `then()` and `and()`. This relates to the BDD Gherkin language and is widely known to a lot of people out there. If you do not want to use this BDD approach in your test you can also use the basic `run()` method instead.
 
-`TestNGCitrusSupport` now is the single base class for all tests that use TestNG as base framework to run tests. This includes XML and Java DSL tests. Former Citrus versions used several different base classes that confused users.
+```java
+run(http().client(httpClient)
+      .send()
+      .get("/hello")
+      .fork(true));
+```
+
+`TestNGCitrusSupport` now is the single base class for all tests that use TestNG as base framework to run tests. This includes XML and Java DSL tests. Former Citrus versions used several different base classes which confused users.
 
 Same approach applies to `JUnit4CitrusSupport` for using JUnit 4. The JUnit 5 support provides a `CitrusSupport` extension.
+
+### TestActionBuilder
+
+The Java DSL in Citrus consists of many actions that a user can choose from. In former Citrus versions all action methods were combined into a single class named `TestDesigner` or `TestRunner`. All action methods followed the fluent Java builder pattern style. The implementation of these builders have been moved from `citrus-java-dsl` to its individual modules.
+
+Each TestAction implementation now provides also a fluent Java builder that can be used in the Java DSL. Also the action builder provides a static entry method for users to enter a builder pattern style configuration using that builder.
+
+```java
+public class EchoAction extends AbstractTestAction {
+
+    /** Log message */
+    private final String message;
+
+    /** Logger */
+    private static Logger log = LoggerFactory.getLogger(EchoAction.class);
+
+    /**
+     * Default constructor using the builder.
+     * @param builder
+     */
+    private EchoAction(EchoAction.Builder builder) {
+        super("echo", builder);
+
+        this.message = builder.message;
+    }
+
+    @Override
+    public void doExecute(TestContext context) {
+        if (message == null) {
+            log.info("Citrus test " + new Date(System.currentTimeMillis()));
+        } else {
+            log.info(context.replaceDynamicContentInString(message));
+
+        }
+    }
+
+    /**
+     * Gets the message.
+     * @return the message
+     */
+    public String getMessage() {
+        return message;
+    }
+
+    /**
+     * Action builder.
+     */
+    public static final class Builder extends AbstractTestActionBuilder<EchoAction, Builder> {
+
+        private String message;
+
+        /**
+         * Fluent API action building entry method used in Java DSL.
+         * @param message
+         * @return
+         */
+        public static Builder echo(String message) {
+            Builder builder = new Builder();
+            builder.message(message);
+            return builder;
+        }
+
+        public Builder message(String message) {
+            this.message = message;
+            return this;
+        }
+
+        @Override
+        public EchoAction build() {
+            return new EchoAction(this);
+        }
+    }
+}
+```
+
+In this refactoring all test actions are now immutable and can only instantiate via the builder.
+
+### Spring factory beans
+
+The new test action fluent Java builder design requires us to introduce Spring factory beans that add `Autowiring` and connect the action builder to a bean definition parser. The factory beans live directly in the respective bean definition parser and take care on injecting dependencies to the action builder.
+
+```java
+public class EchoActionParser implements BeanDefinitionParser {
+
+    @Override
+    public BeanDefinition parse(Element element, ParserContext parserContext) {
+        BeanDefinitionBuilder beanDefinition = BeanDefinitionBuilder.rootBeanDefinition(EchoActionFactoryBean.class);
+
+        DescriptionElementParser.doParse(element, beanDefinition);
+
+        Element messageElement = DomUtils.getChildElementByTagName(element, "message");
+        if (messageElement != null) {
+            beanDefinition.addPropertyValue("message", DomUtils.getTextValue(messageElement));
+        }
+
+        return beanDefinition.getBeanDefinition();
+    }
+
+    /**
+     * Test action factory bean.
+     */
+    public static class EchoActionFactoryBean extends AbstractTestActionFactoryBean<EchoAction, EchoAction.Builder> {
+
+        private final EchoAction.Builder builder = new EchoAction.Builder();
+
+        public void setMessage(String message) {
+            builder.message(message);
+        }
+
+        @Override
+        public EchoAction getObject() throws Exception {
+            return builder.build();
+        }
+
+        @Override
+        public Class<?> getObjectType() {
+            return EchoAction.class;
+        }
+
+        /**
+         * Obtains the builder.
+         * @return the builder implementation.
+         */
+        @Override
+        public EchoAction.Builder getBuilder() {
+            return builder;
+        }
+    }
+}
+```
+
+The factory beans can use `@Autowired` and bean lifecylce hooks such as `InitializingBean` or `ApplicationContextAware`. These Spring related features were moved to the factory beans. This way we can decouple `citrus-api` and `citrus-base` from Spring making it an optional library to use in Citrus.
 
 ## Make Spring optional
 
