@@ -464,21 +464,25 @@ The resource path lookup is enabled for these component types:
 
 Type | Resource Path
 ---- | ----
-_**com.consol.citrus.validation.HeaderValidator**_ | `META-INF/citrus/header/validator`
-_**com.consol.citrus.validation.MessageValidator**_ | `META-INF/citrus/message/validator`
-_**com.consol.citrus.validation.ValueMatcher**_ | `META-INF/citrus/value/matcher`
-_**com.consol.citrus.validation.matcher.ValidationMatcher**_ | `META-INF/citrus/validation/matcher`
-_**com.consol.citrus.validation.script.sql.SqlResultSetScriptValidator**_ | `META-INF/citrus/sql/result-set/validator`
-_**com.consol.citrus.validation.matcher.hamcrest.HamcrestMatcherProvider**_ | `META-INF/citrus/hamcrest/matcher/provider`
+_**HeaderValidator**_ | `META-INF/citrus/header/validator`
+_**MessageValidator**_ | `META-INF/citrus/message/validator`
+_**ValueMatcher**_ | `META-INF/citrus/value/matcher`
+_**ValidationMatcher**_ | `META-INF/citrus/validation/matcher`
+_**SqlResultSetScriptValidator**_ | `META-INF/citrus/sql/result-set/validator`
+_**HamcrestMatcherProvider**_ | `META-INF/citrus/hamcrest/matcher/provider`
 
 Also following _org.springframework.beans.factory.xml.BeanDefinitionParser_ add additional parsers via resource path lookup:
 
 Parser | Resource Path
 ------ | ------
-_**com.consol.citrus.config.TestActionRegistry**_ | `META-INF/citrus/action/parser`
-_**com.consol.citrus.config.handler.CitrusConfigNamespaceHandler**_ | `META-INF/citrus/config/parser/core`
-_**com.consol.citrus.config.xml.SchemaParser**_ | `META-INF/citrus/schema/parser`
-_**com.consol.citrus.config.xml.SchemaRepositoryParser**_ | `META-INF/citrus/schema-repository/parser`
+_**TestActionRegistry**_ | `META-INF/citrus/action/parser`
+_**CitrusConfigNamespaceHandler**_ | `META-INF/citrus/config/parser/core`
+_**SchemaParser**_ | `META-INF/citrus/schema/parser`
+_**SchemaRepositoryParser**_ | `META-INF/citrus/schema-repository/parser`
+
+The bean definition parsers mentioned above are now able to dynamically lookup element parsers that live in other modules. For instance the `SchemaParser` loads and delegates the bean definition parsing to `.xsd` or `.json` related schema parser implementations that live in `citrus-validation-xml` or `citrus-validation-json` modules. The user needs to add these modules to the classpath when using a XML or Json schema in a schema repository.
+
+Also the test action registry is now able to load parser implementation from other modules using the resource lookup mechanism. This way we can delegate to data dictionary parser implementations for `XML` or `Json` when they are present on the classpath.
 
 ## Refactor internal integration tests
 
