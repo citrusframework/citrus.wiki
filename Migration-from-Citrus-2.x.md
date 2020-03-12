@@ -84,3 +84,35 @@ As an alternative you can also use the new direct endpoint implementation that i
 ## TestReporter
 
 The test reporter interface has changed in its signature and way of working.
+
+#### Citrus 2.x
+```java
+public interface TestReporter {
+    /**
+     * Test reporter generates a report for several test suite instances.
+     */
+    void generateTestResults();
+    
+    /**
+     * Dismiss previous test results for next test run.
+     */
+    void clearTestResults();
+}
+```
+
+#### Citrus 3.0
+```java
+public interface TestReporter {
+
+    /**
+     * Test reporter generates a report for several test suite instances.
+     */
+    void generateReport(TestResults testResults);
+}
+```
+
+In former Citrus versions the reporter had to also implement `TestListener`, `TestActionListener` and `TestSuiteListener` interfaces in order to collect the test results on its own. This resulted in all reporters actually doing the same to get all test results for report generation.
+
+We have refactored this so the reporter is provided with the test results when generating the report. The test results are now collected in a single central place.
+
+In case you have a custom test reporter you may need to adjust to this new API.
