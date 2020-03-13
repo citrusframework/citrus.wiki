@@ -117,6 +117,107 @@ We have refactored this so the reporter is provided with the test results when g
 
 In case you have a custom test reporter you may need to adjust to this new API.
 
+## Cucumber BDD
+
+We have updated from Cucumber 3.x to 5.x and there are some changes due to this major update. You need to change the `cucumber.properties` to select the new object factory implementation:
+
+#### Citrus 2.x
+```
+cucumber.api.java.ObjectFactory=cucumber.runtime.java.CitrusObjectFactory
+```
+
+#### Citrus 3.0
+```
+cucumber.object-factory=com.consol.citrus.cucumber.backend.CitrusObjectFactory
+```
+
+Also all custom steps need to use the new `TestCaseRunner` API:
+
+#### Citrus 2.x
+```java
+public class TodoSteps {
+
+    @CitrusResource
+    private TestRunner runner;
+
+    @Given("^Todo list is empty$")
+    public void empty_todos() {
+        runner.http(httpActionBuilder -> httpActionBuilder
+            .client("todoListClient")
+            .send()
+            .delete("/api/todolist"));
+
+        runner.http(httpActionBuilder -> httpActionBuilder
+            .client("todoListClient")
+            .receive()
+            .response(HttpStatus.OK));
+    }
+}
+```
+
+#### Citrus 3.0
+```java
+public class TodoSteps {
+
+    @CitrusResource
+    private TestCaseRunner runner;
+
+    @Given("^Todo list is empty$")
+    public void empty_todos() {
+        runner.given(http()
+            .client("todoListClient")
+            .send()
+            .delete("/api/todolist"));
+
+        runner.then(http()
+            .client("todoListClient")
+            .receive()
+            .response(HttpStatus.OK));
+    }
+}
+```
+
+## Hamcrest matcher conditions in containers
+
+In former Citrus versions you were able to use Hamcrest matchers directly as condition value in an iterating container.
+
+#### Citrus 2.x
+```java
+import static org.hamcrest.Matchers.lessThanOrEqualTo;
+
+@Test
+@CitrusTest
+public void testHamcrestCondition() {
+    iterate()
+        .condition(lessThanOrEqualTo(5))
+        .actions(
+            createVariable("todoId", "citrus:randomUUID()"),
+            createVariable("todoName", "todo_${i}"),
+            createVariable("todoDescription", "Description: ${todoName}")
+        );
+}
+```
+
+With Citrus 3.0 the dependency to Hamcrest features is optional so you can also choose another implementation (e.g. AssertJ). This leads us to changing the supported condition value that you can pass into the container. There is a new `ConditionExpression` wrapper that holds the actual matcher implementation.
+
+#### Citrus 3.0
+```java
+import static com.consol.citrus.container.HamcrestConditionExpression.assertThat;
+import static org.hamcrest.Matchers.lessThanOrEqualTo;
+
+@Test
+@CitrusTest
+public void testHamcrestCondition() {
+    iterate()
+        .condition(assertThat(lessThanOrEqualTo(5)))
+        .actions(
+            createVariable("todoId", "citrus:randomUUID()"),
+            createVariable("todoName", "todo_${i}"),
+            createVariable("todoDescription", "Description: ${todoName}")
+    );
+}
+```
+
 ## Moved classes
 
 Class | Description | From | To
