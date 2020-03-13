@@ -218,6 +218,59 @@ public void testHamcrestCondition() {
 }
 ```
 
+## Endpoint adapter configuration
+
+Endpoint adapters are commonly used in server components to handle incoming requests and provide proper response messages. Each server component has an endpoint adapter configured by default. In case you want to overwrite the endpoint adapter you can do this in a Spring bean configuration for instance.
+
+#### Citrus 2.x
+```java
+@Bean
+public EndpointAdapter todoResponseAdapter() {
+    StaticResponseEndpointAdapter endpointAdapter = new StaticResponseEndpointAdapter();
+    endpointAdapter.setMessagePayload("{" +
+                        "\"id\": \"${todoId}\"," +
+                        "\"title\": \"${todoName}\"," +
+                        "\"description\": \"${todoDescription}\"," +
+                        "\"done\": false" +
+                    "}");
+    return endpointAdapter;
+}
+```
+
+In former Citrus versions the endpoint adapter has had some autowired components like the `TestContextFactory`. As we have moved Spring autowiring to factory beans in a separate module you can no longer use variable support in the endpoint adapter as shown above with `${todoId}` in the response payload data. In order to add support for the variables we need to explicitly set the `TestContextFactory`:
+
+#### Citrus 3.0
+```java
+@Bean
+public EndpointAdapter todoResponseAdapter(TestContextFactory contextFactory) {
+    StaticResponseEndpointAdapter endpointAdapter = new StaticResponseEndpointAdapter();
+    endpointAdapter.setMessagePayload("{" +
+                        "\"id\": \"${todoId}\"," +
+                        "\"title\": \"${todoName}\"," +
+                        "\"description\": \"${todoDescription}\"," +
+                        "\"done\": false" +
+                    "}");
+    endpointAdapter.setTestContextFactory(contextFactory);
+    return endpointAdapter;
+}
+```
+
+You simply need to set the `TestContextFactory` on the endpoint adapter. As an alternative you can use the factory bean for the endpoint adapter where autowiring of Spring beans is enabled as it was done before in previous Citrus versions.
+
+```java
+@Bean
+public StaticResponseEndpointAdapterFactory todoResponseAdapter() {
+    StaticResponseEndpointAdapterFactory endpointAdapterFactory = new StaticResponseEndpointAdapterFactory();
+    endpointAdapterFactory.setMessagePayload("{" +
+                        "\"id\": \"${todoId}\"," +
+                        "\"title\": \"${todoName}\"," +
+                        "\"description\": \"${todoDescription}\"," +
+                        "\"done\": false" +
+                    "}");
+    return endpointAdapterFactory;
+}
+```
+
 ## Moved classes
 
 Class | Description | From | To
