@@ -177,6 +177,26 @@ public class TodoSteps {
 }
 ```
 
+## Sleep action time setting
+
+The `sleep` test action builder in Java DSL has changed. In former versions the type (Long or Double) of the given method parameter specified the time in milliseconds or seconds.
+
+#### Citrus 2.x
+```java
+sleep(500L); //500 milliseconds
+sleep(2.5D); //2.5 seconds
+```
+
+In Citrus 3.0 you specify the amount of time to sleep with separate methods.
+
+#### Citrus 3.0
+```java
+sleep().milliseconds(500L);
+sleep().seconds(2.5D);
+sleep().time(Duration.ofMillis(5000));
+sleep().time("${days}", TimeUnit.DAYS);
+```
+
 ## Hamcrest matcher conditions in containers
 
 In former Citrus versions you were able to use Hamcrest matchers directly as condition value in an iterating container.
