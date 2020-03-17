@@ -1,5 +1,19 @@
 Our work on Citrus 3.0 has begun and this page is here to collect migration steps that users need to perform when upgrading from former Citrus versions.
 
+## Citrus settings
+
+Default settings and constants have been moved to a new utility class named `CitrusSettings`.
+
+### Citrus 2.x
+```java
+Citrus.DEFAULT_MESSAGE_TYPE
+```
+
+### Citrus 3.0
+```java
+CitrusSettings.DEFAULT_MESSAGE_TYPE
+```
+
 ## Spring integration endpoints
 
 The Spring integration message channel endpoint is no longer the default endpoint implementation used by server components. The new default is the DirectEndpoint.
