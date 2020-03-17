@@ -257,12 +257,12 @@ public class HelloServiceIT extends TestNGCitrusSupport {
         then(http().server(httpServer)
                 .send()
                 .response(HttpStatus.OK)
-                .payload("Hello from Citrus!));
+                .payload("Hello from Citrus!"));
 
         then(http().client(httpClient)
                 .receive()
                 .response(HttpStatus.OK)
-                .payload("Hello from Citrus!));
+                .payload("Hello from Citrus!"));
 
         then(doFinally().actions(
                 stop(httpServer)
