@@ -4,12 +4,12 @@ Our work on Citrus 3.0 has begun and this page is here to collect migration step
 
 Default settings and constants have been moved to a new utility class named `CitrusSettings`.
 
-### Citrus 2.x
+#### Citrus 2.x
 ```java
 Citrus.DEFAULT_MESSAGE_TYPE
 ```
 
-### Citrus 3.0
+#### Citrus 3.0
 ```java
 CitrusSettings.DEFAULT_MESSAGE_TYPE
 ```
