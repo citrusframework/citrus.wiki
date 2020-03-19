@@ -484,23 +484,41 @@ The bean definition parsers mentioned above are now able to dynamically lookup e
 
 Also the test action registry is now able to load parser implementation from other modules using the resource lookup mechanism. This way we can delegate to data dictionary parser implementations for `XML` or `Json` when they are present on the classpath.
 
+### Citrus standalone
+
+In case you exclude the `citrus-core-spring` module for Citrus you will load the same components and features but only without 
+Spring framework support. Keep in mind only the XML based configuration and XML test cases continue to require Spring. All other features in
+Citrus are ok to not work with a Spring bean application context.
+
+In non-Spring mode custom components can be directly configured in the Citrus context then. Also Citrus uses a resource common path 
+lookup mechanism to identify common components that get loaded automatically. So you simply add components such as `citrus-validation-json` to your 
+project classpath and the Json validation capabilities are loaded automatically.
+
+Feel free to choose which approach fits best for your needs. Citrus running with or without Spring.
+
 ## Refactor internal integration tests
 
 The module `citrus-integration` combined hundreds of internal integration tests that verified the Citrus features. The tests have been moved to its individual implementation modules. For instance XML validation related integration tests are now located in `citrus-validation-xml` module.
 
 ## Update dependencies
 
-We have updated the Citrus dependencies to latest versions:
+It has been quite some time since the last major Citrus release. So this is a point where we catch up with all the other libraries and dependencies
+that evolved over time. Many project that are used in Citrus do have major version updates already available and Citrus 3.0 is using the latest versions.
+
+We have updated many Citrus dependencies to latest versions and the following might be the most important updates:
 
 - Spring framework 5.2
 - Apache Camel 3.1
-- TestNG
-- JUnit 4 & 5
+- TestNG 7.1
+- JUnit 5.4
 - Jetty
-- Arquillian
+- Arquillian 1.6
 - Zookeeper
 - Kafka
 - Selenium
 - Ssh/Ftp
-- Log4J2
+- Slf4j/Log4J2
 - Cucumber 5.4
+
+So this is the first milestone of the Citrus 3.x release train. We need feedback and early adopters so please give it a try 
+and tell us what you think about it. Now is the time to raise your voice to improve the 3.0 content!
