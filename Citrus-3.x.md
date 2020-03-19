@@ -4,7 +4,7 @@ This page is here to share our strategy, ideas and all major changes that are pa
 
 # Objectives
 
-Citrus 3.0 is a major release and we want to take that as an opportunity to follow up with some improvements and refactoring that we are eager to do for quite some time. That being said we try to comply with your need to migrate older version to that new major release. So we take extra care to provide some migration guide and keep the breaking changes to a required level.
+Citrus 3.0 is a major release and we want to take that as an opportunity to follow up with some improvements and refactoring that we are eager to do for quite some time. That being said we try to comply with your need to migrate from older versions so we have a [migration guide](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x) ready for people coming from Citrus 2.x. In addition to that we take extra care to keep the breaking changes to a required level.
 
 Here are the main objectives we have in Citrus 3.0
 
@@ -217,15 +217,15 @@ In former releases users had to choose from two different approaches to write te
 
 As many things in life both approaches have some advantages and of course downsides to offer. Citrus 3.x will only have one way to write Java test cases using one single fluent API. We try to combine both approaches designer and runner into a single approach that hopefully combines only the advantages and minimizes downsides.
 
-### Test Designer approach
+### "Vintage" Test Designer approach
 
 The _"old"_ designer approach has a nice fluent API that people tend to understand intuitively. Yet the designer separates test design time and runtime which leads to unexpected behavior when someone needs to mix custom code with Java DSL execution. Also debugging is not really an option as the whole test gets built first and then executed at the very end. Setting a break point at design time of the test does not really help.
 
-### Test Runner approach
+### "Vintage" Test Runner approach
 
 The _"old"_ test runner avoids the separation of design time and runtime and executes each test action immediately. This enables better debugging options and behaves like you would expect when writing custom Java code in your test. On the downside the test runner fluent API makes use of lots of lambda expressions which is not a problem in general but still many people struggle to understand the concept and the boundaries of lambdas in Java.
 
-### The TestCaseRunner/TestActionRunner solution
+### The new TestCaseRunner solution
 
 In Citrus 3.x we end put in a simplified Java DSL that uses the look and feel of the former designer API but executes each step immediately to keep debugging options and the capability to add custom code between steps.
 
@@ -358,7 +358,29 @@ public class EchoAction extends AbstractTestAction {
 }
 ```
 
-In this refactoring all test actions are now immutable and can only instantiate via the builder.
+With this refactoring all test actions are now immutable and can only instantiate via the builder. You can use the action builders
+in the your test like this:
+
+```java 
+import com.consol.citrus.annotations.CitrusTest;
+import com.consol.citrus.testng.TestNGCitrusSupport;
+import org.testng.annotations.Test;
+
+import static com.consol.citrus.actions.EchoAction.Builder.echo;
+
+public class EchoActionJavaIT extends TestNGCitrusSupport {
+
+    @Test
+    @CitrusTest
+    public void shouldEcho() {
+        run(echo("Hello Citrus!"));
+
+        run(echo("Today is citrus:currentDate()"));
+    }
+}
+```
+
+You can use static imports to add the action builders to your test.
 
 ### Spring factory beans
 
@@ -502,10 +524,9 @@ The module `citrus-integration` combined hundreds of internal integration tests 
 
 ## Update dependencies
 
-It has been quite some time since the last major Citrus release. So this is a point where we catch up with all the other libraries and dependencies
-that evolved over time. Many project that are used in Citrus do have major version updates already available and Citrus 3.0 is using the latest versions.
+It has been quite some time since the last major Citrus release. So this is a point where we catch up with all the other libraries and dependencies that evolved over time. In particular this is Apache Camel, Spring and Cucumber that all evolved with major versions in the past. 
 
-We have updated many Citrus dependencies to latest versions and the following might be the most important updates:
+Citrus 3.0 is up to date with using the latest versions of these libraries and the following might be the most important updates:
 
 - Spring framework 5.2
 - Apache Camel 3.1
@@ -520,5 +541,8 @@ We have updated many Citrus dependencies to latest versions and the following mi
 - Slf4j/Log4J2
 - Cucumber 5.4
 
-So this is the first milestone of the Citrus 3.x release train. We need feedback and early adopters so please give it a try 
-and tell us what you think about it. Now is the time to raise your voice to improve the 3.0 content!
+## What's next!?
+
+So this is the first milestone of the Citrus 3.x release train. And we are not done yet! We will continue to work on our goals to finish the 3.0 release with working on modularization, making Spring optional and to simplify the Java DSL. 
+
+We would love to get feedback and early adopters so please give it a try and tell us what you think about it. Now is the time to raise your voice to improve the 3.0 content!
