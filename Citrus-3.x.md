@@ -567,6 +567,8 @@ Citrus 3.0 is up to date with using the latest versions of these libraries and t
 
 ## What's next!?
 
-So 3.0 is the first version of the Citrus 3.x release train. And we are not done yet! We will continue to work on our goals to keep Citrus ready for the future with working on modularization and simplifying the ways of writing integration tests. 
+So 3.0 is the first version of the Citrus 3.x release train. And we are not done yet! 
+We continue to work on our goals to simplifying the ways of writing integration tests so Citrus is ready for the future challenges of software testing.
 
-We would love to get feedback and early adopters so please give it a try and tell us what you think about it. Now is the time to raise your voice to improve the framework!
+We love to get feedback so please give it a try and tell us what you think about Citrus 3.0. 
+Now is the time to raise your voice to improve the framework!
