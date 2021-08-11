@@ -2,14 +2,14 @@ Our work on Citrus 3.0 has begun and this page is here to collect migration step
 
 ## Table of contents
 
-* [Citrus Settings](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#citrus-settings)
-* [Channel endpoints](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#channel-endpoints)
-* [Test Reporter](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#test-reporter)
-* [Cucumber BDD](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#cucumber-bdd)
-* [Sleep action](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#sleep-action)
-* [Hamcrest Matcher](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#hamcrest-matcher)
-* [Endpoint adapter configuration](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#endpoint-adapter-configuration)
-* [Moved classes](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#moved-classes)
+* [Citrus Settings](#citrus-settings)
+* [Channel endpoints](#channel-endpoints)
+* [Test Reporter](#test-reporter)
+* [Cucumber BDD](#cucumber-bdd)
+* [Sleep action](#sleep-action)
+* [Hamcrest Matcher](#hamcrest-matcher)
+* [Endpoint adapter configuration](#endpoint-adapter-configuration)
+* [Moved classes](#moved-classes)
 
 ---
 ## Citrus settings
