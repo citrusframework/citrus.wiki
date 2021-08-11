@@ -30,7 +30,7 @@ In Citrus 3.0 we end up with following module categories:
 
 - [Core modules](https://github.com/citrusframework/citrus/tree/master/core)
   
-  API and base implementations of core Citrus features. There will be a separate `citrus-base` and `citrus-core-spring` module where latter encapsulates the Spring Framework support in Citrus (more about that in [make Spring optional](#make-spring-optional)).
+  API and base implementations of core Citrus features. There will be a separate `citrus-base` and `citrus-spring` module where latter encapsulates the Spring Framework support in Citrus (more about that in [make Spring optional](#make-spring-optional)).
 
   Module | Description
   --- | ---
@@ -534,7 +534,7 @@ Also the test action registry is now able to load parser implementation from oth
 
 ### Citrus standalone
 
-In case you exclude the `citrus-core-spring` module for Citrus you will load the same components and features but only without 
+In case you exclude the `citrus-spring` module for Citrus you will load the same components and features but only without 
 Spring framework support. Keep in mind only the XML based configuration and XML test cases continue to require Spring. All other features in
 Citrus are ok to not work with a Spring bean application context.
 
