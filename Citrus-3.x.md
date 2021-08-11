@@ -9,7 +9,7 @@ Citrus 3.0 is a major release and we want to take that as an opportunity to foll
 Here are the main objectives we have in Citrus 3.0
 
 - [Modularize Citrus](#modularize-citrus)
-- [Java DSL refactoring](#java-dsl-refactoring) (Designer vs. Runner)
+- [Improved Java DSL](#java-dsl)
 - [Make Spring optional](#make-spring-optional)
 - [Refactor internal integration tests](#refactor-internal-integration-tests)
 - [Update dependencies](#update-dependencies) to new major versions (Cucumber, Apache Camel, Spring Framework, ...)
@@ -191,7 +191,7 @@ If you want to use Spring Framework support you may also add:
 </dependency>
 ```
 
-As you write and execute tests in your project you might then run into errors because you are using a Citrus feature that has not yet been added to your project. Something like:
+With the new modular setup in Citrus not every feature is enabled by default. As you write and execute tests in your project you might then run into errors because you are using a Citrus feature that has not yet been added to your project. Something like:
 
 ```
 FAILURE: Caused by: NoSuchValidationMatcherException: Can not find validation matcher "assertThat" in library citrusValidationMatcherLibrary ()
@@ -210,7 +210,7 @@ With that error given you need to add the Hamcrest validation matcher feature to
 
 Cool thing about it is that in case you prefer to use AssertJ matcher implementation instead you can add this dependency (we still need to add AssertJ support in Citrus so we would love a contribution doing that!).
 
-## Java DSL refactoring
+## Java DSL
 
 Citrus provides a Java DSL to write integration tests with a fluent API. The API makes use of fluent builder pattern to specify test actions. All test action builder were combined in a single `citrus-java-dsl` module. For better maintainability the test action builders have been moved into the individual modules where the test action implementation is located. In fact the Java DSL builders are now inner classes of the respective test action.
 
