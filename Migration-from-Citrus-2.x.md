@@ -1,5 +1,16 @@
 Our work on Citrus 3.0 has begun and this page is here to collect migration steps that users need to perform when upgrading from former Citrus versions.
 
+## Table of contents
+
+* [Citrus Settings](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#citrus-settings)
+* [Channel endpoints](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#channel-endpoints)
+* [Test Reporter](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#test-reporter)
+* [Cucumber BDD](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#cucumber-bdd)
+* [Sleep action](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#sleep-action)
+* [Hamcrest Matcher](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#hamcrest-matcher)
+* [Endpoint adapter configuration](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#endpoint-adapter-configuration)
+* [Moved classes](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#moved-classes)
+
 ## Citrus settings
 
 Default settings and constants have been moved to a new utility class named `CitrusSettings`.
@@ -14,7 +25,7 @@ Citrus.DEFAULT_MESSAGE_TYPE
 CitrusSettings.DEFAULT_MESSAGE_TYPE
 ```
 
-## Spring integration endpoints
+## Channel endpoints
 
 The Spring integration message channel endpoint is no longer the default endpoint implementation used by server components. The new default is the DirectEndpoint.
 
@@ -191,7 +202,7 @@ public class TodoSteps {
 }
 ```
 
-## Sleep action time setting
+## Sleep action
 
 The `sleep` test action builder in Java DSL has changed. In former versions the type (Long or Double) of the given method parameter specified the time in milliseconds or seconds.
 
@@ -211,7 +222,7 @@ sleep().time(Duration.ofMillis(5000));
 sleep().time("${days}", TimeUnit.DAYS);
 ```
 
-## Hamcrest matcher conditions in containers
+## Hamcrest matcher
 
 In former Citrus versions you were able to use Hamcrest matchers directly as condition value in an iterating container.
 
