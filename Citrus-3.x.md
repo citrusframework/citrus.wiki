@@ -507,9 +507,14 @@ When using `citrus-core` dependency this Spring support is enabled by default in
 
 ### Citrus standalone
 
-In case you exclude the `citrus-spring` module for Citrus you will load the same components and features but only without Spring framework support. Keep in mind only the XML based configuration and XML test cases continue to require Spring.
+In case you exclude the `citrus-spring` module for Citrus you will load the same components and features but only without Spring framework support. 
+Keep in mind only the XML based configuration and XML test cases continue to require Spring.
 
-In non-Spring mode custom components can be directly configured in the Citrus context then. Also Citrus uses a resource common path lookup mechanism to identify common components that get loaded automatically.
+In non-Spring mode custom components can be directly configured in the Citrus context then.
+Also Citrus uses a resource common path lookup mechanism to identify common components that get loaded automatically. 
+So you simply add components such as `citrus-validation-json` to your project classpath and the Json validation capabilities are loaded automatically.
+
+Feel free to choose which approach fits best for your needs. Citrus running with or without Spring.
 
 #### Resource path lookup
 
@@ -538,18 +543,6 @@ _**SchemaRepositoryParser**_ | `META-INF/citrus/schema-repository/parser`
 The bean definition parsers mentioned above are now able to dynamically lookup element parsers that live in other modules. For instance the `SchemaParser` loads and delegates the bean definition parsing to `.xsd` or `.json` related schema parser implementations that live in `citrus-validation-xml` or `citrus-validation-json` modules. The user needs to add these modules to the classpath when using a XML or Json schema in a schema repository.
 
 Also the test action registry is now able to load parser implementation from other modules using the resource lookup mechanism. This way we can delegate to data dictionary parser implementations for `XML` or `Json` when they are present on the classpath.
-
-### Citrus standalone
-
-In case you exclude the `citrus-spring` module for Citrus you will load the same components and features but only without 
-Spring framework support. Keep in mind only the XML based configuration and XML test cases continue to require Spring. All other features in
-Citrus are ok to not work with a Spring bean application context.
-
-In non-Spring mode custom components can be directly configured in the Citrus context then. Also Citrus uses a resource common path 
-lookup mechanism to identify common components that get loaded automatically. So you simply add components such as `citrus-validation-json` to your 
-project classpath and the Json validation capabilities are loaded automatically.
-
-Feel free to choose which approach fits best for your needs. Citrus running with or without Spring.
 
 ## Refactor internal integration tests
 
