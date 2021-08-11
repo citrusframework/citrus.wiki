@@ -11,6 +11,7 @@ Our work on Citrus 3.0 has begun and this page is here to collect migration step
 * [Endpoint adapter configuration](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#endpoint-adapter-configuration)
 * [Moved classes](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x#moved-classes)
 
+---
 ## Citrus settings
 
 Default settings and constants have been moved to a new utility class named `CitrusSettings`.
@@ -25,6 +26,7 @@ Citrus.DEFAULT_MESSAGE_TYPE
 CitrusSettings.DEFAULT_MESSAGE_TYPE
 ```
 
+---
 ## Channel endpoints
 
 The Spring integration message channel endpoint is no longer the default endpoint implementation used by server components. The new default is the DirectEndpoint.
@@ -106,6 +108,7 @@ As an alternative you can also use the new direct endpoint implementation that i
 </beans>
 ```
 
+---
 ## TestReporter
 
 The test reporter interface has changed in its signature and way of working.
@@ -142,6 +145,7 @@ We have refactored this so the reporter is provided with the test results when g
 
 In case you have a custom test reporter you may need to adjust to this new API.
 
+---
 ## Cucumber BDD
 
 We have updated from Cucumber 3.x to 5.x and there are some changes due to this major update. You need to change the `cucumber.properties` to select the new object factory implementation:
@@ -202,6 +206,7 @@ public class TodoSteps {
 }
 ```
 
+---
 ## Sleep action
 
 The `sleep` test action builder in Java DSL has changed. In former versions the type (Long or Double) of the given method parameter specified the time in milliseconds or seconds.
@@ -222,6 +227,7 @@ sleep().time(Duration.ofMillis(5000));
 sleep().time("${days}", TimeUnit.DAYS);
 ```
 
+---
 ## Hamcrest matcher
 
 In former Citrus versions you were able to use Hamcrest matchers directly as condition value in an iterating container.
@@ -263,6 +269,7 @@ public void testHamcrestCondition() {
 }
 ```
 
+---
 ## Endpoint adapter configuration
 
 Endpoint adapters are commonly used in server components to handle incoming requests and provide proper response messages. Each server component has an endpoint adapter configured by default. In case you want to overwrite the endpoint adapter you can do this in a Spring bean configuration for instance.
@@ -316,6 +323,7 @@ public StaticResponseEndpointAdapterFactory todoResponseAdapter() {
 }
 ```
 
+---
 ## Moved classes
 
 Class | Description | From | To
