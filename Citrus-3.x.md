@@ -198,7 +198,8 @@ FAILURE: Caused by: NoSuchValidationMatcherException: Can not find validation ma
 	at com/consol/citrus/jms/integration/JmsTopicDurableSubscriberIT(iterate:26-48)
 ```
 
-With that error given you need to add the Hamcrest validation matcher feature to the project:
+The error indicates that you need to add the Hamcrest validation matcher feature to the project. 
+You can do so by adding the respective module dependency in your project:
 
 ```xml
 <dependency>
@@ -208,7 +209,7 @@ With that error given you need to add the Hamcrest validation matcher feature to
 </dependency>
 ```
 
-Cool thing about it is that in case you prefer to use AssertJ matcher implementation instead you can add this dependency (we still need to add AssertJ support in Citrus so we would love a contribution doing that!).
+The awesomeness about it is that you can add your favorite matcher implementation as a dependency (we still need to add AssertJ support in Citrus, so we would love a contribution doing that!).
 
 ## Java DSL
 
