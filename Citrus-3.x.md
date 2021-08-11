@@ -213,9 +213,14 @@ The awesomeness about it is that you can add your favorite matcher implementatio
 
 ## Java DSL
 
-Citrus provides a Java DSL to write integration tests with a fluent API. The API makes use of fluent builder pattern to specify test actions. All test action builder were combined in a single `citrus-java-dsl` module. For better maintainability the test action builders have been moved into the individual modules where the test action implementation is located. In fact the Java DSL builders are now inner classes of the respective test action.
+Citrus provides a Java domain specific language to write integration tests with a fluent API. The API makes use of the fluent builder pattern to specify test actions. 
 
-In former releases users had to choose from two different approaches to write tests with this fluent API: Test Designer and Test Runner. We have a separate chapters in user guide describing the two different approaches for [designer](https://citrusframework.org/citrus/reference/2.8.0/html/index.html#java-dsl-test-designer) and [runner](https://citrusframework.org/citrus/reference/2.8.0/html/index.html#java-dsl-test-runner).
+In Citrus 2.x all Java DSL related test action builders were located in a separate module called `citrus-java-dsl`. For better maintainability and modularization reasons the test action builders have moved into the individual modules where the test action implementation is located. In fact the Java DSL builders are now inner classes of the respective test action.
+
+In former releases users had to choose between the two different approaches to write Java DSL tests with this fluent API:
+
+* [Test Designer](https://citrusframework.org/citrus/reference/2.8.0/html/index.html#java-dsl-test-designer)
+* [Test Runner](https://citrusframework.org/citrus/reference/2.8.0/html/index.html#java-dsl-test-runner).
 
 As many things in life both approaches have individual advantages and downsides compared to each other. Citrus 3.x will only have one way to write Java test cases using one single fluent API. We have accepted the challenge to combine both approaches designer and runner into a single approach that combines the advantages and minimizes downsides.
 
@@ -275,9 +280,10 @@ $(http().client(httpClient)
         .body("order=${orderId}&name=foo"));
 ```
 
-`TestNGCitrusSpringSupport` now the single base class for all tests that use TestNG as base framework to run Citrus tests. This includes XML and Java DSL tests. Former Citrus versions used several different base classes which confused users.
+Former Citrus versions provided many base classes which confused users. 
+The classes `TestNGCitrusSupport`/`JUnit4CitrusSupport` are now the single base class for all tests including XML and Java DSL tests. 
 
-Same approach applies to `JUnit4CitrusSupport` for using JUnit 4. The JUnit 5 support provides a `CitrusSupport` extension as annotation.
+The JUnit 5 support provides a `@CitrusSupport` extension annotation.
 
 ```java
 @CitrusSpringSupport
