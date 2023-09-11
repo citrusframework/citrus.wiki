@@ -135,7 +135,7 @@ In Citrus 3.0 we end up with following module categories:
   --- | ---
   citrus-test-support | Internal helper library added as test scoped dependency for unit testing in other modules. Holds shared unit testing helpers.
 
-### How to use the new module structure
+## How to use the new module structure
 
 Users that do not want to change much in their project regarding the dependency setup just continue to add `citrus-core` dependency. 
 
@@ -516,7 +516,7 @@ So you simply add components such as `citrus-validation-json` to your project cl
 
 Feel free to choose which approach fits best for your needs. Citrus running with or without Spring.
 
-### Resource path lookup
+## Resource path lookup
 
 The resource path lookup is a mechanism to identify components in Citrus that should be loaded automatically when the Citrus application is started. You only need to add components to the classpath (e.g. by adding a Maven dependency) and the resource gets loaded automatically. This mechanism is used to decouple modules and to provide a non-Spring mode for Citrus.
 
