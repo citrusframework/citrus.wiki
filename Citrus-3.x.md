@@ -4,7 +4,7 @@ This summary is here to share our strategy, ideas and all major changes that are
 
 # Objectives
 
-Citrus 3.0 is a major release and we want to take that as an opportunity to follow up with some improvements and refactoring that we are eager to do for quite some time. That being said we try to comply with everybody's need to migrate from older versions. People coming from Citrus 2.x should have a look at the [2.x migration guide](https://github.com/citrusframework/citrus/wiki/Migration-from-Citrus-2.x). In addition to that we take extra care to keep breaking changes on a low-level.
+Citrus 3.0 is a major release and we want to take that as an opportunity to follow up with some improvements and refactoring that we are eager to do for quite some time. That being said we try to comply with everybody's need to migrate from older versions. People coming from Citrus 2.x should have a look at the [2.x migration guide](https://github.com/citrusframework/citrus/wiki/migration-guide-citrus-2.x-3.x). In addition to that we take extra care to keep breaking changes on a low-level.
 
 Here are the main objectives we have in Citrus 3.0
 
@@ -14,17 +14,17 @@ Here are the main objectives we have in Citrus 3.0
 - [Refactor internal integration tests](#refactor-internal-integration-tests)
 - [Update dependencies](#update-dependencies) to new major versions (Cucumber, Apache Camel, Spring Framework, ...)
 
-## Modularize Citrus
+# Modularize Citrus
 
 The `citrus-core` module is the heart of the framework and contains all capabilities that Citrus has to offer. So if you include `citrus-core` as a dependency in your project you will load a lot of artifacts as transitive dependencies (e.g. from Maven central). Loading that huge amount of libraries is not a good thing especially when you do not need all features provided by Citrus (e.g. Groovy script support, Xhtml, XML validation and so on).
 
 With `citrus-core` it is all or nothing. So we are keen to modularize the core module into several smaller pieces. The user can then choose which of the Citrus modules and features to include into the project or even overwrite and substitute certain pieces with own implementations.
 
-### What happened to citrus-*-model modules?
+## What happened to citrus-*-model modules?
 
 Each module in former Citrus versions has had a little brother that generated model classes from XSD schema files. The XSD schemas are used for custom Spring bean definition parsing and were located in the `citrus-*-model` modules (e.g. citrus-config.xsd). The initial idea behind that separate model module was to separate model classes from implementations in order to use that model in a user interface called `citrus-admin`. With Citrus 3.x we included the XSD schemas into the implementation modules so we do not have to maintain all the `citrus-*-model` modules separately (also one less artifact to load, excellent).
 
-### Module categories and structure 
+## Module categories and structure 
 
 In Citrus 3.0 we end up with following module categories:
 
@@ -211,7 +211,7 @@ You can do so by adding the respective module dependency in your project:
 
 The awesomeness about it is that you can add your favorite matcher implementation as a dependency (we still need to add AssertJ support in Citrus, so we would love a contribution doing that!).
 
-## Java DSL
+# Java DSL
 
 Citrus provides a Java domain specific language to write integration tests with a fluent API. The API makes use of the fluent builder pattern to specify test actions. 
 
@@ -224,15 +224,15 @@ In former releases users had to choose between the two different approaches to w
 
 As many things in life both approaches have individual advantages and downsides compared to each other. Citrus 3.x will only have one way to write Java test cases using one single fluent API. We have accepted the challenge to combine both approaches designer and runner into a single approach that combines the advantages and minimizes downsides.
 
-### "Vintage" Test Designer approach
+## "Vintage" Test Designer approach
 
 The _"old"_ designer approach has a nice fluent API that people tend to understand intuitively. Yet the designer separates test design time and runtime which leads to unexpected behavior when someone needs to mix custom code with Java DSL execution. Also debugging is not really an option as the whole test gets built first and then executed at the very end. Setting a break point at design time of the test does not really help.
 
-### "Vintage" Test Runner approach
+## "Vintage" Test Runner approach
 
 The _"old"_ test runner avoids the separation of design time and runtime and executes each test action immediately. This enables better debugging options and behaves like you would expect when writing custom Java code in your test. On the downside the test runner fluent API makes use of lots of lambda expressions which is not a problem in general but still many people struggle to understand the concept and the boundaries of lambdas in Java.
 
-### The new TestCaseRunner solution
+## The new TestCaseRunner solution
 
 In Citrus 3.x we end up using a simplified Java DSL that uses the look and feel of the former designer API but executes each step immediately to keep debugging options and the capability to add custom code between steps.
 
@@ -317,7 +317,7 @@ public class HelloServiceIT {
 }
 ```
 
-### TestActionBuilder
+## TestActionBuilder
 
 The Java DSL in Citrus consists of many actions that a user can choose from. In former Citrus versions the fluent API has been placed in a separate module. With Citrus 3.x all test actions directly provide the fluent Java builder pattern style so the implementation of all Java DSL builders have been moved from `citrus-java-dsl` to its individual test action classes in `citrus-base`.
 
@@ -415,7 +415,7 @@ public class EchoActionJavaIT extends TestNGCitrusSupport {
 
 You can use static imports to add the action builders to your test.
 
-### Spring factory beans
+## Spring factory beans
 
 The new test action fluent Java builder design requires us to introduce Spring factory beans that add `Autowiring` and connect the action builder to a bean definition parser. The factory beans live directly in the respective bean definition parser and take care on injecting dependencies to the action builder.
 
@@ -471,7 +471,7 @@ public class EchoActionParser implements BeanDefinitionParser {
 
 The factory beans can use `@Autowired` and bean lifecylce hooks such as `InitializingBean` or `ApplicationContextAware`. These Spring related features were moved to the factory beans. This way we can decouple `citrus-api` and `citrus-base` from Spring making it an optional library to use in Citrus.
 
-## Make Spring optional
+# Make Spring optional
 
 The Spring framework is a wide spread and well appreciated framework for Java applications. The framework provides an awesome set of projects, libraries and tools. The dependency injection and IoC concepts introduced with Spring are groundbreaking.
 
@@ -481,7 +481,7 @@ In former releases Citrus has been very tied to Spring and in some cases this ha
 
 In Citrus 3.x we make Spring optional in `core` modules so people can choose to enable/disable Spring support. In particular this affects the way Citrus components are started and linked to each other via the Spring application context. 
 
-### Direct endpoint
+## Direct endpoint
 
 By default Citrus server endpoints (e.g. Http server, Mail server, ...) are using some in memory message channel for incoming requests. This internal message channel used Spring integration as implementation. In Citrus 3.x we changed this to a custom in memory message queue implementation called DirectEndpoint. This was done to decouple Citrus core from the Spring integration library.
 
@@ -489,7 +489,7 @@ The DirectEndpoint lives in the `citrus-base` module and replaces the Spring int
 
 The Spring integration message channel endpoint is not lost though. Users can still use this implementation as the endpoint was extracted from `citrus-core` to a separate endpoint module named `citrus-spring-integration`.
  
-### Citrus with Spring
+## Citrus with Spring
 
 When Spring is enabled for Citrus all components are loaded with a Spring application context. This enables autowiring and bean definition parsing. Latter bean definition parsing for custom components is mandatory when using XML based configuration and XML test cases in Citrus. 
 
@@ -505,7 +505,7 @@ Users enable the Spring support in Citrus by adding:
 
 When using `citrus-core` dependency this Spring support is enabled by default in order to adjust with what has been configured in previous Citrus versions.
 
-### Citrus standalone
+## Citrus standalone
 
 In case you exclude the `citrus-spring` module for Citrus you will load the same components and features but only without Spring framework support. 
 Keep in mind only the XML based configuration and XML test cases continue to require Spring.
@@ -516,7 +516,7 @@ So you simply add components such as `citrus-validation-json` to your project cl
 
 Feel free to choose which approach fits best for your needs. Citrus running with or without Spring.
 
-#### Resource path lookup
+### Resource path lookup
 
 The resource path lookup is a mechanism to identify components in Citrus that should be loaded automatically when the Citrus application is started. You only need to add components to the classpath (e.g. by adding a Maven dependency) and the resource gets loaded automatically. This mechanism is used to decouple modules and to provide a non-Spring mode for Citrus.
 
@@ -544,11 +544,11 @@ The bean definition parsers mentioned above are now able to dynamically lookup e
 
 Also the test action registry is now able to load parser implementation from other modules using the resource lookup mechanism. This way we can delegate to data dictionary parser implementations for `XML` or `Json` when they are present on the classpath.
 
-## Refactor internal integration tests
+# Refactor internal integration tests
 
 The module `citrus-integration` combined hundreds of internal integration tests that verified the Citrus features. The tests have been moved to its individual implementation modules. For instance XML validation related integration tests are now located in `citrus-validation-xml` module.
 
-## Update dependencies
+# Update dependencies
 
 It has been quite some time since the last major Citrus release. So this is a point where we catch up with all the other libraries and dependencies that evolved over time. In particular this is Apache Camel, Spring and Cucumber that all evolved with major versions in the past. 
 
@@ -565,7 +565,7 @@ Citrus 3.0 is up to date with using the latest versions of these libraries and t
 - Log4J2 2.14
 - Cucumber 6.10
 
-## What's next!?
+# What's next!?
 
 So 3.0 is the first version of the Citrus 3.x release train. And we are not done yet! 
 We continue to work on our goals to simplifying the ways of writing integration tests so Citrus is ready for the future challenges of software testing.
