@@ -14,7 +14,7 @@ Here are the main objectives we have with Citrus 4.0
 - Move to groupId `org.citrusframework`
 - Update dependencies to latest major versions
 - Move from `javax.*` to `jakarta.*`
-- Add XML, Groovy and YAML test runner support
+- Polyglot test runner support (XML, Groovy and YAML)
 - Remove deprecated modules and code
 
 --
@@ -38,7 +38,7 @@ Citrus 4.0 uses a new Maven groupId `org.citrusframework`. Before Citrus has bee
 
 With the move to `org.citrusframework` we decided to happily comply with the OpenSource nature of the project. So please update the groupId in your Maven pom.xml accordingly when updating to Citrus 4.0. The packages of all Citrus Java classes have also changed from `com.consol.citrus` to `org.citrusframework` so please replace all occurrences and imports accordingly as you update.
 
-# Citrus dependency update
+# Dependency update
 
 The new versions used in Citrus 4.0 are:
 
@@ -58,3 +58,17 @@ The new versions used in Citrus 4.0 are:
 - Spring Framework 6.0.13
 - Testcontainers 1.19.1
 - PostrgeSQL 42.6.0
+
+# Move to Jakarta API
+
+# Polyglot test runner support
+
+# Removed modules
+
+Sometimes it is the time to say goodbye. Some Citrus modules are discontinued and have been removed from the project. The removed modules are:
+
+- citrus-java-dsl
+- citrus-arquillian
+- citrus-db
+- citrus-remote
+
