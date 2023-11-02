@@ -3,8 +3,8 @@ Citrus 4.0 is the latest and greatest release version of the test automation fra
 ## Table of contents
 
 * [New groupId org.citrusframework](#new-groupid-orgcitrusframework)
-* [Java 17 & Jakarta APIs](#java-17-jakarta-apis)
-* [String & resource utils](#string-resource-utils)
+* [Java 17 & Jakarta APIs](#java-17--jakarta-apis)
+* [String & resource utils](#string--resource-utils)
 
 ---
 
