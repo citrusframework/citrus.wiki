@@ -59,7 +59,7 @@ Please update the groupId in your Maven `pom.xml` accordingly when updating to C
 </dependency>
 ```
 
-Since the groupId also represents the basic Java package used in Citrus the packages of all Citrus Java classes have also changed from `com.consol.citrus` to `org.citrusframework` so please replace all occurrences and imports accordingly as you update.
+Since the groupId also represents the basic Java package in Citrus the packages of all Citrus Java classes have also changed. All Citrus Java classes that have been using `com.consol.citrus` as a base package are now using `org.citrusframework` so please replace all occurrences and imports accordingly as you update.
 
 Please do not worry as it should be nothing more than a search-and-replace operation in your project codebase in order to use the new base package wherever it may be referenced.
 
