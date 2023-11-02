@@ -2,7 +2,7 @@ Citrus 4.0 is the latest and greatest release version of the test automation fra
 
 ## Table of contents
 
-* [New groupId](#todo)
+* [New groupId org.citrusframework](#new-groupid-orgcitrusframework)
 
 ---
 
