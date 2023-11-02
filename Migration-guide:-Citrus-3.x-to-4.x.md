@@ -1,8 +1,11 @@
-Our work on Citrus 4.0 is in the making and first milestones have been released already. So you can have a first look and see how it fits in your project. This page is here to collect migration steps that users need to perform when upgrading from former Citrus versions.
+Citrus 4.0 is the latest and greatest release version of the test automation framework and it provides some major changes that you need to understand when updating. This page is here to collect migration steps that users need to perform when upgrading from former Citrus versions.
 
 ## Table of contents
 
-* [ToDo](#todo)
+* [New groupId](#todo)
 
 ---
-## ToDo
+
+## New groupId `org.citrusframework`
+
+One of the major changes in Citrus 4.0 is the adjustment of the Maven artifact groupId. The groupId has changed from `com.consol.citrus` to `org.citrusframework`. This affects all Citrus Maven artifacts.
