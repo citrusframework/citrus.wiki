@@ -1,4 +1,8 @@
-Citrus 4.0 is the latest and greatest release version of the test automation framework and it provides some major changes that you need to understand when updating. This page is here to collect migration steps that users need to perform when upgrading from former Citrus versions.
+Citrus 4.0 is the latest and greatest release version of the test automation framework and it provides some major changes that you may want to review when updating. This page is here to collect migration steps that users need to perform when upgrading from former Citrus versions.
+
+If you still have issues while updating to Citrus 4 please do not hesitate to let us know so we can add potential migration steps here, too.
+
+In general, the [Citrus samples repository](https://github.com/citrusframework/citrus-samples) is also a good source to learn how things are working with Citrus 4. All samples have been updated to Citrus 4 on the main branch so feel free to have a look and see how it works.
 
 ## Table of contents
 
