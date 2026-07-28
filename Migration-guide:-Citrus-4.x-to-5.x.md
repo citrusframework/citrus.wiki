@@ -130,15 +130,19 @@ Use **Optimize Imports** across your project after updating Citrus dependencies.
 
 ### Search-and-Replace Patterns
 
-Apply these ordered replacements to your `import` statements and fully-qualified references:
+Apply these ordered replacements to your `import` statements and fully-qualified references.
+
+> **Important:** The broad package patterns below (e.g. `actions.` → `api.actions.`) only apply to **builder interfaces** that moved to `citrus-api`. Action *implementation* classes in `citrus-base` (e.g. `CreateVariablesAction`, `SleepAction`, `ReceiveMessageAction`, …) and container *implementation* classes (e.g. `SequenceAfterSuite`, `SequenceBeforeSuite`, `FinallySequence`, …) keep their original packages. Similarly, classes in connector modules (`citrus-openapi`, `citrus-validation-xml`, `citrus-validation-json`, …) keep their original packages — only the API-level types that moved to `citrus-api` get the `api.` prefix. When in doubt, check the actual jar contents rather than applying these patterns blindly.
 
 ```
-# citrus-api: actions, containers, conditions, etc.
+# citrus-api: action builder interfaces, container interfaces, conditions, etc.
+# NOTE: action/container *implementations* in citrus-base keep their original packages
 org.citrusframework.actions.          → org.citrusframework.api.actions.
 org.citrusframework.container.        → org.citrusframework.api.container.
 org.citrusframework.condition.        → org.citrusframework.api.condition.
 org.citrusframework.common.           → org.citrusframework.api.common.
 org.citrusframework.agent.            → org.citrusframework.api.agent.
+# NOTE: connector-level classes in citrus-openapi (OpenApiSpecification, OpenApiActionBuilder, …) keep their original packages
 org.citrusframework.openapi.          → org.citrusframework.api.openapi.
 org.citrusframework.kubernetes.       → org.citrusframework.api.kubernetes.
 org.citrusframework.main.             → org.citrusframework.api.main.
@@ -150,6 +154,8 @@ org.citrusframework.xml.StringSource  → org.citrusframework.api.xml.StringSour
 org.citrusframework.yaml.             → org.citrusframework.api.yaml.
 
 # citrus-api: validation contexts
+# NOTE: only validation *context* classes moved; validators/processors in citrus-validation-* modules
+# (e.g. XmlMarshallingValidationProcessor, JsonMappingValidationProcessor) keep their original packages
 org.citrusframework.validation.json.  → org.citrusframework.validation.context.json.
 org.citrusframework.validation.xml.   → org.citrusframework.validation.context.xml.
 org.citrusframework.validation.yaml.  → org.citrusframework.validation.context.yaml.
@@ -173,7 +179,9 @@ org.citrusframework.endpoint.DefaultEndpointFactory    → org.citrusframework.b
 org.citrusframework.server.           → org.citrusframework.base.server.
 org.citrusframework.context.StaticTestContextFactory → org.citrusframework.base.context.StaticTestContextFactory
 org.citrusframework.annotations.CitrusAnnotations → org.citrusframework.base.annotations.CitrusAnnotations
-org.citrusframework.message.builder.   → org.citrusframework.base.message.builder.
+# NOTE: base builder classes in citrus-api (DefaultPayloadBuilder, DefaultHeaderBuilder, etc.) keep
+# their original package; only module-specific builders moved (see citrus-validation-xml/-json below)
+# org.citrusframework.message.builder.   → org.citrusframework.base.message.builder.   (REMOVED — too broad)
 org.citrusframework.main.AbstractTestEngine → org.citrusframework.base.main.AbstractTestEngine
 org.citrusframework.main.scan.        → org.citrusframework.base.main.scan.
 
@@ -243,7 +251,7 @@ org.citrusframework.container.HamcrestConditionExpression → org.citrusframewor
 org.citrusframework.jbang.              → org.citrusframework.jbang.cli.
 ```
 
-> **Note:** Apply the most specific replacements first (e.g. `config.xml.` before `config.`), and skip replacements for packages that remain unchanged in your code.
+> **Note:** Apply the most specific replacements first (e.g. `config.xml.` before `config.`). The broad package patterns (e.g. `actions.` → `api.actions.`) only cover classes that moved to `citrus-api`; implementation classes that stayed in `citrus-base` or connector modules keep their original packages. When using automated search-and-replace, compile after each batch to catch false positives.
 
 ## 3. API Changes
 
@@ -328,21 +336,21 @@ If you extended these classes, use `AbstractEndpointParser` / `AbstractServerPar
 
 | Old package | New package | Description |
 |-------------|-------------|-------------|
-| `o.c.actions.*` | `o.c.api.actions.*` | All action builder interfaces (~257 classes) |
-| `o.c.container.*` | `o.c.api.container.*` | Test action containers (~24 classes) |
+| `o.c.actions.*` | `o.c.api.actions.*` | Action builder interfaces only; action implementations in citrus-base (e.g. `CreateVariablesAction`) keep `o.c.actions.*` |
+| `o.c.container.*` | `o.c.api.container.*` | Container interfaces only (AfterSuite, BeforeSuite, …); implementations in citrus-base (e.g. `SequenceAfterSuite`) keep `o.c.container.*` |
 | `o.c.common.*` | `o.c.api.common.*` | Common interfaces (Named, Described, etc.) |
 | `o.c.condition.*` | `o.c.api.condition.*` | Condition interface |
 | `o.c.agent.*` | `o.c.api.agent.*` | Agent configuration |
 | `o.c.kubernetes.*` | `o.c.api.kubernetes.*` | Kubernetes types |
-| `o.c.openapi.*` | `o.c.api.openapi.*` | OpenAPI specification types |
+| `o.c.openapi.*` | `o.c.api.openapi.*` | OpenAPI API types only; connector classes in citrus-openapi (e.g. `OpenApiSpecification`, `OpenApiActionBuilder`) keep `o.c.openapi.*` |
 | `o.c.main.*` | `o.c.api.main.*` | Test engine interfaces |
 | `o.c.xml.{Marshaller,Unmarshaller,...}` | `o.c.api.xml.*` | XML marshalling interfaces |
 | `o.c.xml.namespace.*` | `o.c.api.xml.namespace.*` | Namespace context builders |
 | `o.c.yaml.{SchemaType,...}` | `o.c.api.yaml.*` | YAML schema types |
 | `o.c.json.*` | `o.c.util.json.*` | JSON string builder utilities |
 | `o.c.yaml.{YamlStringBuilder,...}` | `o.c.util.yaml.*` | YAML string builder utilities |
-| `o.c.validation.json.*` | `o.c.validation.context.json.*` | JSON validation contexts |
-| `o.c.validation.xml.*` | `o.c.validation.context.xml.*` | XML validation contexts |
+| `o.c.validation.json.*` | `o.c.validation.context.json.*` | JSON validation contexts only; validators/processors in citrus-validation-json (e.g. `JsonMappingValidationProcessor`) keep `o.c.validation.json.*` |
+| `o.c.validation.xml.*` | `o.c.validation.context.xml.*` | XML validation contexts only; validators/processors in citrus-validation-xml (e.g. `XmlMarshallingValidationProcessor`) keep `o.c.validation.xml.*` |
 | `o.c.validation.yaml.*` | `o.c.validation.context.yaml.*` | YAML validation contexts |
 | `o.c.validation.script.*` | `o.c.validation.context.script.*` | Script validation contexts |
 | `o.c.validation.ws.*` | `o.c.validation.context.ws.*` | SOAP validation contexts |
@@ -360,7 +368,7 @@ If you extended these classes, use `AbstractEndpointParser` / `AbstractServerPar
 | `o.c.server.*` | `o.c.base.server.*` | Abstract server classes |
 | `o.c.context.*` | `o.c.base.context.*` | Context implementations |
 | `o.c.annotations.CitrusAnnotations` | `o.c.base.annotations.CitrusAnnotations` | Annotation processor (note: `@CitrusTest`, `@CitrusResource`, etc. remain in `o.c.annotations`) |
-| `o.c.message.builder.*` | `o.c.base.message.builder.*` | Message builder support |
+| `o.c.message.builder.*` | _(see below)_ | Base builders (`DefaultPayloadBuilder`, `DefaultHeaderBuilder`, …) stay at `o.c.message.builder.*` in citrus-api; module-specific builders moved — see citrus-validation-xml/-json sections |
 | `o.c.main.*` | `o.c.base.main.*` | Abstract test engine |
 | `o.c.main.scan.*` | `o.c.base.main.scan.*` | Test scanners |
 | `o.c.xml.Jaxb2Marshaller` | `o.c.base.xml.Jaxb2Marshaller` | JAXB marshaller |
