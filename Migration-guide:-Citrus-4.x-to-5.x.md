@@ -253,7 +253,117 @@ org.citrusframework.jbang.              → org.citrusframework.jbang.cli.
 
 > **Note:** Apply the most specific replacements first (e.g. `config.xml.` before `config.`). The broad package patterns (e.g. `actions.` → `api.actions.`) only cover classes that moved to `citrus-api`; implementation classes that stayed in `citrus-base` or connector modules keep their original packages. When using automated search-and-replace, compile after each batch to catch false positives.
 
-## 3. API Changes
+## 3. Camel JBang Renamed to Camel CLI
+
+Following Apache Camel's rename of "JBang" to "CLI", all Citrus Camel JBang test actions have been renamed accordingly. This affects the Java DSL, XML DSL, YAML DSL, and configuration properties.
+
+The previous `jbang` syntax is kept as a deprecated alias for backward compatibility, but you should migrate to the new `cli` names.
+
+### Java DSL
+
+The `jbang()` method on `CamelSupport` / `CamelActionBuilder` is deprecated. Use `cli()` instead:
+
+```java
+// Before (4.x)
+runner.when(
+    camel().jbang()
+        .run()
+        .integration("myRoute")
+        .file("classpath:my-route.yaml")
+);
+
+// After (5.0)
+runner.when(
+    camel().cli()
+        .run()
+        .integration("myRoute")
+        .file("classpath:my-route.yaml")
+);
+```
+
+### XML DSL
+
+Replace `<jbang>` elements with `<cli>`:
+
+```xml
+<!-- Before (4.x) -->
+<camel>
+  <jbang camel-version="${camelVersion}">
+    <run>
+      <integration name="myRoute"
+                   file="classpath:my-route.yaml"/>
+    </run>
+  </jbang>
+</camel>
+
+<!-- After (5.0) -->
+<camel>
+  <cli camel-version="${camelVersion}">
+    <run>
+      <integration name="myRoute"
+                   file="classpath:my-route.yaml"/>
+    </run>
+  </cli>
+</camel>
+```
+
+### YAML DSL
+
+Replace `jbang:` with `cli:`:
+
+```yaml
+# Before (4.x)
+- camel:
+    jbang:
+      run:
+        integration:
+          name: "myRoute"
+          file: "classpath:my-route.yaml"
+
+# After (5.0)
+- camel:
+    cli:
+      run:
+        integration:
+          name: "myRoute"
+          file: "classpath:my-route.yaml"
+```
+
+### Configuration Properties
+
+System properties and environment variables now use the `cli` prefix. The old `jbang` prefix is still supported as a fallback:
+
+| Old property | New property |
+|-------------|-------------|
+| `citrus.camel.jbang.version` | `citrus.camel.cli.version` |
+| `citrus.camel.jbang.work.dir` | `citrus.camel.cli.work.dir` |
+| `citrus.camel.jbang.app` | `citrus.camel.cli.app` |
+| `citrus.camel.jbang.kamelets.version` | `citrus.camel.cli.kamelets.version` |
+| `citrus.camel.jbang.trust.url` | `citrus.camel.cli.trust.url` |
+| `citrus.camel.jbang.verbose` | `citrus.camel.cli.verbose` |
+| `citrus.camel.jbang.auto.remove.resources` | `citrus.camel.cli.auto.remove.resources` |
+| `citrus.camel.jbang.auto.remove.plugins` | `citrus.camel.cli.auto.remove.plugins` |
+| `citrus.camel.jbang.dump.integration.output` | `citrus.camel.cli.dump.integration.output` |
+| `citrus.camel.jbang.wait.for.running.state` | `citrus.camel.cli.wait.for.running.state` |
+
+Similarly, environment variables changed from `CITRUS_CAMEL_JBANG_*` to `CITRUS_CAMEL_CLI_*`.
+
+### Java Class Renames
+
+If you reference Citrus Camel JBang classes directly, the following renames apply:
+
+| Old class | New class |
+|-----------|-----------|
+| `o.c.camel.jbang.CamelJBang` | `o.c.camel.cli.CamelCli` |
+| `o.c.camel.jbang.CamelJBangSettings` | `o.c.camel.cli.CamelCliSettings` |
+| `o.c.camel.jbang.CamelJBangTestActor` | `o.c.camel.cli.CamelCliTestActor` |
+| `o.c.camel.actions.AbstractCamelJBangAction` | `o.c.camel.actions.AbstractCamelCliAction` |
+
+Builder interfaces in `citrus-api` (`o.c.actions.camel.*`) were also renamed from `CamelJBang*` to `CamelCli*`.
+
+---
+
+## 4. API Changes
 
 ### CitrusContext is now an interface
 
